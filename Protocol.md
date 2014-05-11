@@ -1,6 +1,6 @@
 # Webnoth protocol
 
-The server and client communicate using socket.io, but these messages could be implementated in an alernate communication mechanism. Message types below are identified by name, followed by a description of when they are sent, followed by example code to demonstrate the message structure.
+In the current implementation, the server and client communicate using socket.io, but these messages could be implemented in a different communication mechanism. Message types below are identified by name, followed by a description of when they are sent, followed by example code to demonstrate the message structure.
 
 ## Client requests
 
@@ -38,9 +38,38 @@ The server and client communicate using socket.io, but these messages could be i
 
         socket.emit("endTurn", { gameId: 5 });
 
-* 
-
 ## Server updates
+
+* `initdata` - response to a `alldata` request; dump of all player-visible game info
+
+        socket.emit("initdata", {
+            map: "map_file_name.map",    // map file on the Web path http://hostname/data/maps/
+            activeTeam: 1,               // active player number
+            player: {
+                team: 1,
+                gold: 72,
+                username: "apsillers",
+                race: "orcs"             // race chosen from /data/races
+            },
+            units: [               // array of all units visible to the player
+                { 
+                  hp: 5,           // no need to include max stats (maxHp, move)
+                  xp: 10,          // since those stats are implied by the type
+                  type: "grunt",
+                  team: 1,
+                  x: 2,
+                  y: 6,
+                  moveLeft: 3
+                },
+                { ... },
+                ...
+            ],
+            villages: {
+                "8,3": 1,   // each key is the "x,y" location of a village
+                "7,1": 2,   // each value is the team number of village's owner
+                "9,9": 0    // uncaptured villages have a value of 0
+            }
+        });
 
 * `moved` - sent to all players in response to a `move` request; if the request is rejected (e.g., insufficient move points, path blocked by enemy), the update is sent back with an empty object
 
@@ -93,16 +122,17 @@ The server and client communicate using socket.io, but these messages could be i
             ...
         });
 
-* `newTurn` - sent to all players in response to an `endTurn` request
+* `newTurn` - sent to all players in response to an `endTurn` request. The information included in the `updates` field for each player should be tailored to include information about units that the player can see (e.g., omit other players' ambush-hidden units)
 
         socket.emit("newTurn", {
-            activeTeam: 1,
-            updates: [
+            activeTeam: 2,
+            updates: [          // units that heal or suffer poison at the start of the turn
                 {
                   x: 2,
                   y: 7,
                   hp: 15   // properties to update on the unit at (x,y)
-                }
+                },
+                { ... }
             ] 
         });
 
