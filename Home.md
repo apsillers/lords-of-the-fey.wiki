@@ -8,6 +8,7 @@ The **root directory** contains Node.js server code, responsible for validating 
 * `/auth.js` - creates user accounts, logs in users, validates user sessions (i.e., when a socket connection asks to perform a move on a unit, is it the owner of that unit?)
 * `/createUnit.js` - creates units
 * `/executePath.js` - validates and executes unit moves
+* `/executeAttack.js` - executes unit attacks
 * `/loadUtils.js` - module for loading data about maps and units
 * `/lobby.js` - currently unused lobby code
 * `/init.mongo.js` - a run-once setup script to initialize the MongoDb store
