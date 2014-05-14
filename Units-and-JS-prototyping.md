@@ -13,7 +13,7 @@ Even better, this allows for units that don't quite fit their type's stats. For 
 Each unit type is represented by a separate prototype object, generated from the JSON files in `/static/data/units/`. Each of those prototype objects also has its *own* prototype: the master unit prototype (`unitLib.unitProto` in `/static/shared/unit.js`), which defines functions used universally by each and every unit, like `getCoverOnSpace` and `selectDefense`.
 
 
-Consider a Grunt unit who has a *strong* attribute that gives 4 bonus max HP:
+Consider a Grunt unit who has a *resilient* attribute that gives 4 bonus max HP:
 
 ```
 ----------------------------
@@ -52,4 +52,4 @@ Consider a Grunt unit who has a *strong* attribute that gives 4 bonus max HP:
 --------------------------------
 ```
 
-From this, you can see that `hp` comes from the instance, `maxXp` comes from the Grunt prototype, and `drawHpBar` comes from the master unit prototype. What makes this Grunt special is that the `maxHp` property comes from the instance directly, rather than the prototype.
+From this, you can see that `hp` comes from the instance, `maxXp` comes from the Grunt prototype, and `drawHpBar` comes from the master unit prototype. What makes this Grunt special is that the `maxHp` property comes from the instance directly, rather than the prototype, since this instance has a non-standard max HP.
