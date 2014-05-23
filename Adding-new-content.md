@@ -26,6 +26,7 @@ To add a new tile type, simply add a new property to either `Terrain.bases` or `
 
 Supposing we want to add a "Swampy Castle" base tile, our property listing in `Terrain.bases` should look like
 
+``
     var Terrain = {
         bases: {
             ...
@@ -36,7 +37,75 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
                 properties: ["castle", "swamp"]
            },
       ...
+``
 
 # Adding a new unit
 
-Soon!
+1. Copy one the the JSON data files from `/static/data/units` to use as a base. For this tutorial, we'll assume you save this copy as `new_unit.json` (but you can name it anything you like).
+
+2. Edit your `new_unit.json` file with the new unit's stats.
+
+```
+{
+  "name": "Grunt",       // unit type name
+
+  "img": "/data/img/units/grunt.png",  // image path
+
+  "cost": 16,                 // gold cost to recruit
+
+  "move": 4,                  // move points
+
+  "alignment": "chaotic",     // chaotic, lawful, or neutral
+                              // (determines day/night attack bonus)
+
+  "maxHp": 25,                // base max HP for this type
+
+  "maxXp": 30,                // base XP to level
+
+  "level": 1,                 // unit level
+
+  "advancesTo": ["warrior"],  // array of level-up options
+                              // (this refers to the unit in `warrior.json`)
+
+  "attributeCount": 2,            // number of attributes a new unit gets
+
+  "attributePool": ["healthy"],   // array of extra attribute options beyond
+                                  //   quick, strong, intelligent, resilient
+
+  "fixedAttributes": ["undead"],  // attributes possessed by all units of this type
+
+  "terrain": {
+    "flat": { "move":1, "cover":0.5 },    // move cost and defense cover
+    "swamp": { "move":2, "cover":0.2 },   // for each terrain type
+    "forest": { "move":2, "cover":0.6 },
+    ...
+    "unwalkable":{ "move":-1, "cover":0 }, // move of -1 indicates impassable terrain
+    "fungus":{ "move":3, "cover":0.5 },
+    "impassable": { "move":-1, "cover":0 }
+  },
+
+  "attacks":[                     // array of attacks
+    {
+      "name":"Sword",             // human-readable name
+      "type":"melee",             // melee or ranged
+      "damageType":"blade",       // see resistance types, below
+      "number":2,                 // number of swings
+      "damage":9                  // damage per swing
+      "properties":["poison"]     // list of special properties
+    }
+  ],
+
+  "resistances": {                // resistences to damage types
+    "arcane": 0.2,                // 0.2 is a 20% reduction
+    "blade": -0.4,                // -0.4 is a 40% *increase* in damage
+    "cold":   0.0,
+    "fire":   0.4,
+    "impact": 0.0,
+    "pierce": 0.0
+  }
+}
+```
+
+3. Add the name of your file, without the extension (so, here, `"new_unit"`) as a string to the `protoList` array in `/static/shared/unit.js`.
+
+4. If you want you unit to be directly recruitable by a faction, add the name of your file (here, `"new_unit"`) to the `recruitList` array inside the faction's JSON data file in `/static/data/races`
