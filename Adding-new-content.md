@@ -26,7 +26,7 @@ To add a new tile type, simply add a new property to either `Terrain.bases` or `
 
 Supposing we want to add a "Swampy Castle" base tile, our property listing in `Terrain.bases` should look like
 
-``
+
     var Terrain = {
         bases: {
             ...
@@ -37,7 +37,7 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
                 properties: ["castle", "swamp"]
            },
       ...
-``
+
 
 # Adding a new unit
 
@@ -45,7 +45,7 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
 
 2. Edit your `new_unit.json` file with the new unit's stats.
 
-```
+    ```
 {
   "name": "Grunt",       // unit type name
 
@@ -104,7 +104,7 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
     "pierce": 0.0
   }
 }
-```
+    ```
 
 3. Add the name of your file, without the extension (so, here, `"new_unit"`) as a string to the `protoList` array in `/static/shared/unit.js`.
 
