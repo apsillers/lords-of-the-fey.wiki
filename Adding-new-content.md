@@ -43,7 +43,7 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
 
 1. Copy one the the JSON data files from `/static/data/units` to use as a base. For this tutorial, we'll assume you save this copy as `new_unit.json` (but you can name it anything you like).
 
-2. Edit your `new_unit.json` file with the new unit's stats.
+2. Edit your `new_unit.json` file with the new unit's stats. When you're done, you may want to validate your JSON on http://jsonlint.com to make sure you haven't introduced suntax errors.
 
     ```
 {
