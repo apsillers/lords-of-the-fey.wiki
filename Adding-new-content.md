@@ -38,6 +38,7 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
            },
       ...
 
+You can add the tile to a map in `/static/data/maps`.
 
 # Adding a new unit
 
