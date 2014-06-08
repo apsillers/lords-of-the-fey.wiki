@@ -1,5 +1,3 @@
-# Webnoth protocol
-
 In the current implementation, the server and client communicate using socket.io, but these messages could be implemented in a different communication mechanism. Message types below are identified by name, followed by a description of when they are sent, followed by example code to demonstrate the message structure.
 
 ## Client requests
@@ -25,7 +23,7 @@ In the current implementation, the server and client communicate using socket.io
                                  // attack should be used by the mover/attacker
         });
 
-* `levelup` - must be sent by a player whose unit just finished a combat, if that unit now has XP greater than or equal to `maxXp` **and** that unit has an `advancesTo` array with at least two options. When those conditions are true, the player may not take any other action until this message is sent. (The client should make it clear this is necessary by showing a blocking advancement prompt.) The server will respond with a `leveleup` broadcast message.
+* `levelup` - must be sent by a player whose unit just finished a combat, if that unit now has XP greater than or equal to `maxXp` **and** that unit has an `advancesTo` array with at least two options. When those conditions are true, the player may not take any other action until this message is sent. (The client should make it clear this is necessary by showing a blocking advancement prompt.) The server will respond with a `leveledup` broadcast message.
 
         socket.emit("levelup", {
             choiceNum: 1    // zero-indexed `advancesTo` index choice
