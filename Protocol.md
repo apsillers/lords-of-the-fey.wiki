@@ -25,6 +25,12 @@ In the current implementation, the server and client communicate using socket.io
                                  // attack should be used by the mover/attacker
         });
 
+* `levelup` - must be sent by a player whose unit just finished a combat, if that unit now has XP greater than or equal to `maxXp` **and** that unit has an `advancesTo` array with at least two options. When those conditions are true, the player may not take any other action until this message is sent. (The client should make it clear this is necessary by showing a blocking advancement prompt.) The server will respond with a `leveleup` broadcast message.
+
+    socket.emit("levelup", {
+        choiceNum: 1    // zero-indexed `advancesTo` index choice
+    });
+
 * `create` - sent to create a unit; gets a `created` message broadcast in response
 
         socket.emit("create", {
@@ -44,12 +50,13 @@ In the current implementation, the server and client communicate using socket.io
 
         socket.emit("initdata", {
             map: "map_file_name.map",    // map file on the Web path http://hostname/data/maps/
-            activeTeam: 1,               // active player number
-            player: {
+            activeTeam: 1,             // active player number
+            player: {                  // data about your player
                 team: 1,
                 gold: 72,
                 username: "apsillers",
-                race: "orcs"             // race chosen from /data/races
+                race: "orcs",           // race chosen from /data/races
+                advancingUnit: "5,1"    // coords of unit who must resolve a branched level-up
             },
             units: [               // array of all units visible to the player
                 { 
@@ -89,6 +96,10 @@ In the current implementation, the server and client communicate using socket.io
                 defenseIndex: 1,  // index of the attack used by defense
                 offender: { x: 4, y: 0 },  // offender location
                 defender: { x: 5, y: 1 },  // defender location
+                xp: {
+                    offense: 12,          // pre-level-up post-combat XP
+                    defense: 23,          // tells the client when to level-up (if xp >= max)
+                },
                 record: [         // record of combat rounds
                     {
                       event: "miss",  // either "hit" or "miss"
@@ -108,6 +119,14 @@ In the current implementation, the server and client communicate using socket.io
                 ]
             }
         });
+
+* `leveledup` - broadcast to all players in response to a `levelup` request, signifying that a unit has leveled up along a particular branching batch (indexed from zero, in order as listed in that unit's `advancesTo` array). Only sent for units that level-up on the offensive with multiple choices in their `advancesTo` array (all others level-up into their first `advancesTo` choice)
+
+    socket.emit("leveledup", {
+        x: 5,
+        y: 1,
+        choiceNum: 1    // zero-indexed `advancesTo` index choice
+    });
 
 * `created` - sent to all players in response to a `create` request; if the request is rejected (e.g., insufficient gold, tile not in a commander-occupied castle), the message is sent back with an empty object
 
