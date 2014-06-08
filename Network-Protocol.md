@@ -57,14 +57,16 @@ In the current implementation, the server and client communicate using socket.io
                 advancingUnit: "5,1"    // coords of unit who must resolve a branched level-up
             },
             units: [               // array of all units visible to the player
-                { 
+                {
+                  type: "grunt",
                   hp: 5,           // no need to include max stats (maxHp, move)
                   xp: 10,          // since those stats are implied by the type
-                  type: "grunt",
+                  maxHp: 30,       // UNLESS some max stat of this specific unit differs
                   team: 1,
                   x: 2,
                   y: 6,
-                  moveLeft: 3
+                  moveLeft: 3,
+                  attributes: ["resillient"]
                 },
                 { ... },
                 ...
