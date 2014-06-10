@@ -9,6 +9,7 @@ The **root directory** contains Node.js server code, responsible for validating 
 * `/createUnit.js` - creates units
 * `/executePath.js` - validates and executes unit moves
 * `/executeAttack.js` - executes unit attacks
+* `/levelUp.js` - handles unit level-up logic
 * `/loadUtils.js` - module for loading data about maps and units
 * `/lobby.js` - currently unused lobby code
 * `/init.mongo.js` - a run-once setup script to initialize the MongoDb store
@@ -24,6 +25,7 @@ The **`/static/client` folder** holds the client-side JavaScript and HTML.
 * `ui.js` - includes fuctions for drawing paths, updating unit info displays, moving units, and animating attacks (these are the functions used by the socket-event listeners when they hear about units moves, attacks, etc)
 * `astar.js` - generates unit pathing suggestions
 * `scroll.js` - map scrolling logic
+* `minimap.js` - minimap setup and logic
 
 The folders in **`/static/data`** hold non-code data assets like images, units and race stats, and map files. These are used by both the client and server.
 
