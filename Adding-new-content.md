@@ -1,11 +1,12 @@
 # Adding a new terrain tile
 
-A terrain tile has four primary components:
+A terrain tile has five primary components:
 
  * a name
  * an image that visually represents the tile on the map
  * a short identifier used to refer to the tile type in map files
  * a list of terrain properties strings
+ * a `#RRGGBB` (or just `#RGB`) color string used to represent the terrain on the minimap
 
 A terrain tile can either be a *base* tile or an *overlay* tile. Every space must have a base, but may or may not have an overlay. In map files, spaces are expressed as a stand-alone identifier (like `Bs`, for base-only spaces) or two identifiers joined by a caret (like `Bs^Ov`, for base-plus-overlay spaces).
 
@@ -15,7 +16,8 @@ To add a new tile type, simply add a new property to either `Terrain.bases` or `
       symbol: "Mt",
       name: "my tile",
       img: "/data/img/terrain/mytile.png",
-      properties: ["flat", ...]
+      properties: ["flat", ...],
+      color: "#12ABCD"
     },
 
  * The property name (`MY_TILE`) is not important; it should be unique and useful for debugging.
@@ -34,11 +36,12 @@ Supposing we want to add a "Swampy Castle" base tile, our property listing in `T
                 symbol: "Cs",
                 name: "swampy castle",
                 img: "/data/img/terrain/swampy_castle.png",
-                properties: ["castle", "swamp"]
+                properties: ["castle", "swamp"],
+                color: "#12ACDF"
            },
       ...
 
-You can add the tile to a map in `/static/data/maps`.
+You can add the tile to a map in `/static/data/maps` to test it out.
 
 # Adding a new unit
 
