@@ -53,3 +53,29 @@ Consider a Grunt unit who has a *resilient* attribute that gives 4 bonus max HP:
 ```
 
 From this, you can see that `hp` comes from the instance, `maxXp` comes from the Grunt prototype, and `drawHpBar` comes from the master unit prototype. What makes this Grunt special is that the `maxHp` property comes from the instance directly, rather than the prototype, since this instance has a non-standard max HP.
+
+One other noteworty use of prototyping is for unit attacks augmented by the *strong* or *dextrous* attribute, which increaces a unit's attack damage. A unit's attacks are represented as an array of objects. If we wanted to modify one of the attacks of a unit instance, we need to give that instance its own `attacks` property and fill it with an array of attacks. Instead of re-filling each attack object with its own properties, however, we have each `n`<sup>th</sup> attack object inherit from the `n`<sup>th</sup> attack object on the prototype `attacks` list.
+
+```
++----------------------------------------+
+| Unit instance                          |
+|    attributes: ["strong"]              |
+|                                        |
+|    attacks:                            |
+|           [{ damage: 9 },       { }]   |
+|                 |                |     |
+| [[prototype]]   |                |     |
++------|----------|----------------|-----+
+       V          |                |
++-----------------|----------------|-------------+
+\ Proto           |                |             |
+|  attacks: [{    V             {  V             |
+               damage: 8,         damage: 5      |
+               number: 2,         number: 1,     |
+               type: "melee"      type: "ranged" |
+             },                 }]               |
+|                                                |
++------------------------------------------------+
+```
+
+Here, the instance's `attacks[0]` inherits from the `attacks[0]` on the prototype, and the instance's `attacks[1]` inherits from the `attacks[1]` on the prototype. The instance's `attack[0]` specifies a different `damage` value, but gets all other property values from its prototype attack object.
