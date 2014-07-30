@@ -1,6 +1,6 @@
 Drawing is handled by [EaselJS](http://www.easeljs.com). To get started learning their API, look at the demos on their homepage, and see [the API reference](http://www.createjs.com/Docs/EaselJS/modules/EaselJS.html). The fundamental components of EaselJS are:
 
-* [`Stage`](http://www.createjs.com/Docs/EaselJS/classes/Stage.html) - this is the EaselJS representation of the start of the canvas
+* [`Stage`](http://www.createjs.com/Docs/EaselJS/classes/Stage.html) - this is the EaselJS representation of the state of the canvas
 * [`Shape`](http://www.createjs.com/Docs/EaselJS/classes/Shape.html) - a Shape has an `x`, `y`, `rotation`, and a `graphics` representation
 * [`Graphics`](http://www.createjs.com/Docs/EaselJS/classes/Graphics.html) - a Graphics object is where the real drawing takes place, with functions like `drawRect`, `drawCircle`, and `lineTo`
 * [`Container`](http://www.createjs.com/Docs/EaselJS/classes/Container.html) - holds multiple Shapes; useful for moving groups of relatively-positioned shapes together
