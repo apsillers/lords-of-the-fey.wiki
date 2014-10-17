@@ -149,7 +149,8 @@ In the current implementation, the server and client communicate using socket.io
                 {
                   x: 2,
                   y: 7,
-                  hp: 15   // properties to update on the unit at (x,y)
+                  hp: 15,   // properties to update on the unit at (x,y)
+                  conditionChanges: { "poisoned": false }  // `false` removes the condition
                 },
                 { ... }
             ] 
