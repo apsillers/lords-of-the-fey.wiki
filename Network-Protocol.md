@@ -66,7 +66,8 @@ In the current implementation, the server and client communicate using socket.io
                   x: 2,
                   y: 6,
                   moveLeft: 3,
-                  attributes: ["resillient"]
+                  attributes: ["resillient"],
+                  conditions: ["poisoned"]
                 },
                 { ... },
                 ...
