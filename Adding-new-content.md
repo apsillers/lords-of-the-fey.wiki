@@ -94,7 +94,7 @@ You can add the tile to a map in `/static/data/maps` to test it out.
       "type":"melee",             // melee or ranged
       "damageType":"blade",       // see resistance types, below
       "number":2,                 // number of swings
-      "damage":9                  // damage per swing
+      "damage":9,                  // damage per swing
       "properties":["poison"]     // list of special properties
     }
   ],
