@@ -8,13 +8,17 @@ The **root directory** contains Node.js server code, responsible for validating 
 * `/auth.js` - creates user accounts, logs in users, validates user sessions (i.e., when a socket connection asks to perform a move on a unit, is it the owner of that unit?)
 * `/createUnit.js` - creates units
 * `/createGame.js` - creates new games
+* `/endGame.js` - detects victory conditions
 * `/executePath.js` - validates and executes unit moves
 * `/executeAttack.js` - executes unit attacks
+* `/gameList.js` - logic for getting a player's list of games
 * `/levelUp.js` - handles unit level-up logic
 * `/loadUtils.js` - module for loading data about maps and units
 * `/lobby.js` - currently unused server-side lobby code
 * `/init.mongo.js` - a run-once setup script to initialize the MongoDb store
 * `/manifest.json` - installation information about the server used by npm (mostly dependencies, installable with `npm install`)
+
+The `/view` folder holds views [rendered with Handlebars](http://handlebarsjs.com/). Currently, only the main page and each player's game list are Handlebars views.
 
 The **`/static` folder** contains code that is accessible by both the client and the server. When accessing files from the browser client, the `/static` directory serves as the web root, so `/static/foo` is accessible in the browser with the URL `http://hostname/foo`.
 
