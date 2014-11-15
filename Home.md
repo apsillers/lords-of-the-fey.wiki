@@ -1,4 +1,4 @@
-Welcome to the webnoth wiki!
+Welcome to the Lords of the Fey wiki!
 
 # File manifest
 
