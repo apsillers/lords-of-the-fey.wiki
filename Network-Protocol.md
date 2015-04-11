@@ -51,6 +51,7 @@ In the current implementation, the server and client communicate using socket.io
             activeTeam: 1,             // active player number
             player: {                  // data about your player
                 team: 1,
+                alliance: 1,
                 gold: 72,
                 username: "apsillers",
                 race: "orcs",           // race chosen from /data/races
