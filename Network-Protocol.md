@@ -146,15 +146,13 @@ In the current implementation, the server and client communicate using socket.io
 
         socket.emit("newTurn", {
             activeTeam: 2,
-            updates: [          // units that heal or suffer poison at the start of the turn
-                {
-                  x: 2,
-                  y: 7,
-                  hp: 15,   // properties to update on the unit at (x,y)
+            updates: {          // units that heal or suffer poison at the start of the turn
+                "2,7": {        // properties to update on the unit at (x,y)
+                  hp: 15,   
                   conditionChanges: { "poisoned": false }  // `false` removes the condition
                 },
-                { ... }
-            ] 
+                "5,9": { ... }
+            }
         });
 
 * `playerUpdate` - used to update information about a player privately to a player (currently, just gold held by player)
