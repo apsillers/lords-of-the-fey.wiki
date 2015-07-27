@@ -54,7 +54,7 @@ In the current implementation, the server and client communicate using socket.io
                 alliance: 1,
                 gold: 72,
                 username: "apsillers",
-                race: "orcs",           // race chosen from /data/races
+                faction: "orcs",           // faction chosen from /data/factions
                 advancingUnit: "5,1"    // coords of unit who must resolve a branched level-up
             },
             units: [               // array of all units visible to the player
@@ -86,9 +86,14 @@ In the current implementation, the server and client communicate using socket.io
             gameId: 5,
             path: [
                 { x: 3, y: 0 },   // the first coord is the original position of the unit
-                { x: 4, y: 0 }    // if an attack, the position of the enemy unit is not included
+                { x: 4, y: 0, hidden: true }, // "hidden" unit is on ambush terrain
+                { hidden: true },  // opponents see unknown moves without x/y
+                { x: 6, y: 0, hidden: true },
+                { x: 7, y: 0 }    // if an attack, the position of the enemy unit is not included
             ],
-            revealedUnits: [],    // TODO: ambushing units revealed by the move
+            hide: false,          // whether the unit is hidden at the end of the move
+            unit: { ... },        // optional, used when the unit moving is not initially visible
+            revealedUnits: [],    // ambushing units revealed by the move
             moveCost: 4,          // move-point cost of the move
             attack: true,         // boolean indicating attack
             capture: true,        // boolean indicating village capture
@@ -96,8 +101,8 @@ In the current implementation, the server and client communicate using socket.io
                 offenseIndex: 1,  // index of the attack used by offense
                                   // (from the list of the unit's attacks)
                 defenseIndex: 1,  // index of the attack used by defense
-                offender: { x: 4, y: 0 },  // offender location
-                defender: { x: 5, y: 1 },  // defender location
+                offender: { x: 7, y: 0 },  // offender location
+                defender: { x: 8, y: 0 },  // defender location
                 xp: {
                     offense: 12,          // pre-level-up post-combat XP
                     defense: 23,          // tells the client when to level-up (if xp >= max)
