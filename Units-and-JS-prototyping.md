@@ -1,4 +1,4 @@
-JavaScript is a prototypal language, which that when you ask for `myobject.foo`:
+JavaScript is a prototypal language, which means that when you ask for `myobject.foo`:
 
 1. The JS engine asks if `myobject` has it's "own" `foo` property
 
@@ -6,7 +6,7 @@ JavaScript is a prototypal language, which that when you ask for `myobject.foo`:
 
 3. And so on, next using the prototype's prototype, etc.
 
-This is great for modeling unit stats: instance-specific stats like `hp`, `xp`, ad `moveLeft` exists as the unit's "own" properties, while type-specific properties like `maxHp`, `maxXp`, and `move` exist on the unit's prototype.
+This is great for modelling unit stats: instance-specific stats like `hp`, `xp`, ad `moveLeft` exists as the unit's "own" properties, while type-specific properties like `maxHp`, `maxXp`, and `move` exist on the unit's prototype.
 
 Even better, this allows for units that don't quite fit their type's stats. For example, units that have the *intelligent* property have a lower `maxXp`, etc. We can implement this by making an *instance* possess its own `maxXp` property. That way, when code asks for `instance.maxXp`, it will normally use the `maxXp` property on the instance's prototype, but for intelligent units (who have a `maxXp` set directly on the instance), the property lookup with terminate with the instance's own `maxXp` property and not propagate up to the instance's prototype.
 
