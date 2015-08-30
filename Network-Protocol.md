@@ -48,6 +48,7 @@ In the current implementation, the server and client communicate using socket.io
 
         socket.emit("initdata", {
             map: "map_file_name.map",    // map file on the Web path http://hostname/data/maps/
+            timeOfDay: "morning",
             activeTeam: 1,             // active player number
             player: {                  // data about your player
                 team: 1,
@@ -57,6 +58,20 @@ In the current implementation, the server and client communicate using socket.io
                 faction: "orcs",           // faction chosen from /data/factions
                 advancingUnit: "5,1"    // coords of unit who must resolve a branched level-up
             },
+            players: [          // list of all players in the game
+                {
+                    username: "apsillers",
+                    team: 1,
+                    alliance: 1
+                },
+                {
+                    username: "anon123654",
+                    team: 2,
+                    alliance: 2,
+                    anonToken: "349503197" // used to play as an anon player,
+                                           // only visible to Player #1
+                },
+            ],
             units: [               // array of all units visible to the player
                 {
                   type: "grunt",
