@@ -71,7 +71,17 @@ In the current implementation, the server and client communicate using socket.io
                     anonToken: "349503197" // used to play as an anon player,
                                            // only visible to Player #1
                 },
+                {
+                    username: "foobar",
+                    team: 3,
+                    alliance: 2
+                }
             ],
+            alliances: { // mapping of player nums (key) to alliance (value)
+                1: 1,
+                2: 2,
+                3: 2
+            },
             units: [               // array of all units visible to the player
                 {
                   type: "grunt",
